@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cal+Sans&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 0 0% 87.8%; /* #e0e0e0 */
+    --foreground: 0 0% 20%;
+    --primary: 147 50% 47%; /* #3cb371 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 206 45% 49%; /* #4682b4 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --border: 0 0% 80%;
+    --ring: 147 50% 47%;
+    --radius: 1rem;
+  }
+  .dark {
+    /* Dark theme can be configured here if needed later */
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-fit-gray text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+}
+@layer components {
+  .text-display {
+    @apply font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight;
+  }
+  .text-body {
+    @apply text-base sm:text-lg text-gray-600 leading-relaxed;
+  }
+  .card-neumorphic {
+    @apply bg-fit-gray rounded-2xl p-6 shadow-neumorphic-raised transition-[transform,box-shadow] duration-300 ease-in-out;
+  }
+  .btn-neumorphic {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-gray-700 bg-fit-gray rounded-xl shadow-neumorphic-raised-sm transition-all duration-200 ease-in-out;
+  }
+  .btn-neumorphic:hover {
+    @apply text-fit-green -translate-y-0.5;
+  }
+  .btn-neumorphic:active {
+    @apply shadow-neumorphic-pressed-sm text-fit-green scale-95 translate-y-0;
+  }
+  .btn-neumorphic.active {
+     @apply shadow-neumorphic-pressed-sm text-fit-green;
+  }
+  .input-neumorphic {
+    @apply w-full bg-fit-gray rounded-lg p-4 text-gray-800 shadow-neumorphic-pressed transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-fit-green;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
